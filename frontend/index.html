@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cinema</title>
+    <link rel="stylesheet" href="style.css?v=TILES">
+</head>
+<body>
+
+    <header>
+        <h1>🎬 My Cinema</h1>
+    </header>
+
+    <main>
+        <h2>Films à l'affiche</h2>
+        <div id="movies-container" class="movies-grid">
+            <p>Chargement des films...</p>
+        </div><hr style="margin: 40px 0; border: 2px solid #333;">
+
+        <section id="rooms-section">
+            <h2>Gestion des Salles</h2>
+
+            <form id="add-room-form" style="background: #e9ecef; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3>Ajouter une salle</h3>
+                <div style="display: grid; gap: 10px; grid-template-columns: 1fr 1fr;">
+                    <input type="text" id="room-name" placeholder="Nom de la salle (ex: Salle A)" required>
+                    <input type="number" id="room-capacity" placeholder="Capacité (ex: 150)" required>
+                    <select id="room-type">
+                        <option value="Standard">Standard</option>
+                        <option value="3D">3D</option>
+                        <option value="IMAX">IMAX</option>
+                    </select>
+                    <button type="submit" style="background-color: #007bff; color: white; border: none; cursor: pointer;">Créer la salle</button>
+                </div>
+            </form>
+
+            <div id="rooms-container" class="movies-grid">
+                <p>Chargement des salles...</p>
+            </div>
+        </section>
+        <hr style="margin: 40px 0; border: 2px solid #333;">
+
+        <section id="screenings-section">
+            <h2>Gestion des Séances</h2>
+
+            <form id="add-screening-form" style="background: #fff3cd; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h3>Programmer une séance</h3>
+                <div style="display: grid; gap: 10px; grid-template-columns: 1fr 1fr 1fr;">
+                    
+                    <select id="screening-movie-select" required>
+                        <option value="">Choisir un film...</option>
+                    </select>
+
+                    <select id="screening-room-select" required>
+                        <option value="">Choisir une salle...</option>
+                    </select>
+
+                    <input type="datetime-local" id="screening-date" required>
+                    
+                    <button type="submit" style="grid-column: span 3; background-color: #ffc107; color: black; border: none; padding: 10px; cursor: pointer; font-weight: bold;">Valider la séance</button>
+                </div>
+            </form>
+
+            <div id="screenings-container" class="movies-grid">
+                <p>Chargement des séances...</p>
+            </div>
+        </section>
+    </main>
+    <section id="add-movie-section">
+            <h2>Ajouter un film</h2>
+            <form id="add-movie-form">
+                <input type="text" id="title" placeholder="Titre du film" required>
+                <input type="number" id="duration" placeholder="Durée (min)" required>
+                <input type="number" id="release_year" placeholder="Année de sortie" required>
+                <input type="text" id="genre" placeholder="Genre (ex: Action)" required>
+                <input type="text" id="director" placeholder="Réalisateur" required>
+                <button type="submit">Ajouter</button>
+            </form>
+        </section>
+        <hr>
+
+    <script src="app.js?v=2"></script>
+    <div id="toast-container"></div>
+</body>
+</html>

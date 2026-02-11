@@ -1,0 +1,257 @@
+/* frontend/style.css - VERSION PRO & STRUCTURE */
+
+:root {
+    --bg-dark: #141414;      /* Fond principal */
+    --panel-bg: #1f1f1f;     /* Fond des formulaires */
+    --input-bg: #333333;     /* Fond des champs */
+    --brand-red: #E50914;    /* Rouge Netflix */
+    --text-main: #ffffff;
+    --text-muted: #a3a3a3;
+    --border-color: #404040;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- EN-TÊTE --- */
+h1 {
+    text-align: center;
+    color: var(--brand-red);
+    text-transform: uppercase;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-left: 5px solid var(--brand-red); /* Marqueur rouge à gauche */
+    padding-left: 15px;
+    margin-top: 60px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- LE STYLE DES FORMULAIRES (Dashboard) --- */
+form {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: 4px; /* Coins légers */
+    display: grid;
+    gap: 15px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+form h3 {
+    margin-top: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* INPUTS PROS */
+input, select {
+    background-color: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: white;
+    padding: 12px 15px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box; /* Important pour l'alignement */
+    transition: border 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background-color: #454545;
+    border: 1px solid white; /* Focus blanc propre */
+}
+
+/* --- BOUTONS PROS --- */
+button {
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 12px 24px;
+    border-radius: 4px;
+    border: none;
+    transition: all 0.2s ease;
+    letter-spacing: 1px;
+}
+
+/* Bouton VALIDATION (Vert ou Rouge selon context) */
+form button[type="submit"] {
+    background-color: var(--brand-red);
+    color: white;
+    width: auto; /* Ne prend pas toute la largeur */
+    justify-self: start; /* Aligné à gauche */
+}
+form button[type="submit"]:hover {
+    background-color: #f40612;
+}
+
+/* --- SECTION 1 : FILMS (GRILLE D'AFFICHES) --- */
+#movies-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+#movies-container .movie-card {
+    background-color: var(--panel-bg);
+    border-radius: 4px;
+    aspect-ratio: 2/3; /* Format Affiche Vertical */
+    position: relative;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+#movies-container .movie-card:hover {
+    transform: scale(1.05);
+    border-color: var(--text-muted);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+#movies-container h3 { margin: 0; font-size: 1.1rem; line-height: 1.2; }
+#movies-container p { font-size: 0.8rem; color: var(--text-muted); margin: 5px 0; }
+
+/* --- SECTION 2 : SÉANCES (LISTE HORIZONTALE - STYLE TICKETS) --- */
+/* C'est ici qu'on fait la différence visuelle ! */
+#screenings-container {
+    display: flex;
+    flex-direction: column; /* Liste verticale */
+    gap: 10px;
+}
+
+#screenings-container .movie-card {
+    background-color: #262626;
+    border-left: 4px solid var(--brand-red); /* Barre rouge à gauche */
+    padding: 15px 20px;
+    display: flex; /* Disposition en ligne */
+    align-items: center;
+    justify-content: space-between; /* Espacement auto */
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#screenings-container .movie-card:hover {
+    background-color: #333;
+}
+
+#screenings-container h3 { margin: 0; font-size: 1rem; color: white; min-width: 200px; }
+#screenings-container p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+#rooms-container {
+    display: grid;
+    /* C'est ici que la magie opère : */
+    /* On dit : fais des colonnes de minimum 160px. */
+    /* Le navigateur va en caler autant que possible sur une ligne (ex: 5 ou 6) */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+#rooms-container .movie-card {
+    background: #262626;
+    padding: 20px 10px; /* Plus compact */
+    border-top: 4px solid #3498db; /* Marqueur Bleu en haut */
+    border-radius: 4px;
+    text-align: center; /* On centre le texte */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 120px; /* Hauteur fixe pour que tout soit aligné */
+}
+
+/* Le Nom de la salle en gros */
+#rooms-container h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: white;
+}
+
+/* Les infos (capacité) en plus petit */
+#rooms-container p {
+    font-size: 0.85rem;
+    color: #a3a3a3;
+    margin: 5px 0 15px 0;
+}
+
+/* Bouton supprimer compact */
+#rooms-container button {
+    width: 100%;
+    margin-top: auto;
+    background-color: transparent;
+    border: 1px solid #444;
+    font-size: 0.75rem;
+    padding: 5px;
+}
+
+#rooms-container button:hover {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+/* --- NOTIFICATIONS (TOAST) --- */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: #333;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 4px;
+    border-left: 5px solid #E50914; /* Rouge Netflix */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    font-size: 0.9rem;
+    min-width: 250px;
+    animation: slideIn 0.3s ease-out; /* Animation d'arrivée */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Animation : Ça arrive par la droite */
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Animation : Ça repart en fondu */
+.toast.hide {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
