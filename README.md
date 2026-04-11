@@ -1,18 +1,18 @@
+# My_cinema
 
-# ⚽ Appli Prono (Pro-Foot AI)
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
 
 ## 📝 Description
-Application avancée d'analyse et de pronostics pour le football. Basée sur le modèle de Dixon-Coles et différents algorithmes d'ELO, l'application estime la force des équipes pour calculer des prévisions de score viables.
+My_Cinema est un projet de gestion complète pour un cinéma. Il inclut un backend robuste et un frontend interactif. L'application permet la gestion des films, des membres, des abonnements, et de l'historique des requêtes.
 
 ## 🚀 Fonctionnalités
-- Interfaces dynamiques et responsives avec **Streamlit**.
-- Algorithmes pointus de prédiction.
-- Suggestions de paris à forte valeur (Value Bets).
+- **Recherche de films** : Par titre, genre ou distributeur.
+- **Gestion des membres** : Ajout, modification, suppression.
+- **Gestion des abonnements** : Assigner des abonnements aux membres.
+- **Historique** : Suivi complet de l'activité.
 
-## 🛠️ Requirements & Lancement
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## 🛠️ Installation
+1. Cloner ce dépôt.
+2. Configurer le serveur (Apache/Nginx) et PHP.
+3. Importer la base de données SQL.
+4. Lancer l'application.
